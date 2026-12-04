@@ -84,9 +84,9 @@ npm install https://codeload.github.com/MobileSolutionsCompany/delayou-id-sdk/ta
 ## Запустить готовый пример
 
 ```sh
-git clone --branch v0.1.0 https://github.com/MobileSolutionsCompany/delayou-id-sdk.git
+git clone https://github.com/MobileSolutionsCompany/delayou-id-sdk.git
 cd delayou-id-sdk/examples/next-app
-npm install
+npm ci
 ```
 
 Выполните шаги 1 и 2 выше, сохраните настройки в `.env.local` рядом с `package.json` примера, затем запустите `npm run dev`. Откройте **http://127.0.0.1:3000**. Этот пример устанавливает SDK как обычную зависимость GitHub.

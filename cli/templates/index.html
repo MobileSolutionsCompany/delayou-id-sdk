@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1" />
+        <title>Вход через Delayou ID</title>
+    </head>
+    <body>
+        <main>
+            <h1>Вход через Delayou ID</h1>
+            <p
+                id="status"
+                role="status">
+                Проверяем сеанс…
+            </p>
+            <a
+                id="login"
+                href="/auth/login"
+                hidden
+                >Войти через Delayou ID</a
+            >
+            <div
+                id="account"
+                hidden>
+                <a href="/account">Личный кабинет</a>
+                <form
+                    method="post"
+                    action="/auth/logout">
+                    <button>Выйти</button>
+                </form>
+            </div>
+            <noscript><a href="/auth/login">Войти</a> · <a href="/account">Личный кабинет</a></noscript>
+        </main>
+        <script type="module">
+            const status = document.querySelector("#status");
+            const login = document.querySelector("#login");
+            const account = document.querySelector("#account");
+
+            async function showProfile() {
+                login.hidden = true;
+                account.hidden = true;
+                try {
+                    const response = await fetch("/api/profile", {cache: "no-store"});
+                    if (response.status === 401) {
+                        status.textContent = "Вы пока не вошли.";
+                        login.hidden = false;
+                        return;
+                    }
+                    if (!response.ok) throw new Error();
+                    const {subject} = await response.json();
+                    status.textContent = "Ваш ID: " + subject;
+                    account.hidden = false;
+                } catch {
+                    status.textContent = "Не удалось загрузить профиль. Обновите страницу.";
+                }
+            }
+
+            window.addEventListener("pageshow", showProfile);
+        </script>
+    </body>
+</html>

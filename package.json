@@ -4,6 +4,9 @@
   "description": "Server-side Delayou ID sign-in for JavaScript apps, with examples for Vue, Svelte, Next.js and plain HTML",
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "delayou": "./cli/onboarding.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MobileSolutionsCompany/delayou-id-sdk.git"
@@ -31,6 +34,7 @@
     "./react/styles.css": "./react/styles.css"
   },
   "files": [
+    "cli",
     "node",
     "dist",
     "react/styles.css",

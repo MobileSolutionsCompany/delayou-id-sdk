@@ -86,7 +86,7 @@ export function isFrontend(stack) {
     return ["react", "vue", "svelte"].includes(stack);
 }
 
-async function additions(stack, manager, app) {
+export async function integrationTemplates(stack, manager = "npm", app = "app") {
     const target = stacks[stack];
     const frontend = isFrontend(stack);
     const origin = "http://127.0.0.1:" + (frontend ? 5173 : stack === "next" ? 3000 : 13748);
@@ -276,7 +276,7 @@ export async function inspectProject(directory, requestedStack) {
     const root = await realpath(directory);
     const detected = await detect(root);
     const stack = requestedStack ?? detected.stack;
-    const generated = await additions(stack, detected.manager, detected.app);
+    const generated = await integrationTemplates(stack, detected.manager, detected.app);
     const files = await Promise.all(
         Object.entries(generated).map(async ([path, content]) => {
             const parent = await parentDirectory(root, path);

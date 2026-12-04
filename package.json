@@ -5,7 +5,12 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "delayou": "./cli/onboarding.mjs"
+    "delayou": "./cli/onboarding.mjs",
+    "delayou-mcp": "./mcp/bin.mjs"
+  },
+  "imports": {
+    "#cli-project": "./cli/src/project.mjs",
+    "#cli-release": "./cli/src/release.mjs"
   },
   "repository": {
     "type": "git",
@@ -35,6 +40,7 @@
   },
   "files": [
     "cli",
+    "mcp",
     "node",
     "dist",
     "react/styles.css",

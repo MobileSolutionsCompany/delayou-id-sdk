@@ -2,7 +2,9 @@ export const version = "0.2.0";
 export const sdkVersion = "0.1.0";
 export const site = "https://id.delayou.biz/docs/" + sdkVersion;
 const repo = "MobileSolutionsCompany/delayou-id-sdk";
-export const archive = "https://codeload.github.com/" + repo + "/tar.gz/refs/tags/v" + sdkVersion;
+const tags = "https://codeload.github.com/" + repo + "/tar.gz/refs/tags/";
+export const archive = tags + "v" + sdkVersion;
+export const cliArchive = tags + "cli-v" + version;
 const examples = "https://github.com/" + repo + "/tree/node-custom-routes-v2/examples/";
 const node = {
     sdk: "@delayou/id-sdk",

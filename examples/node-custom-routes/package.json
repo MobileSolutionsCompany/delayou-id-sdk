@@ -1,0 +1,16 @@
+{
+    "name": "delayou-node-custom-routes",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "start": "node --env-file=.env.local server.mjs"
+    },
+    "dependencies": {
+        "@delayou/id-sdk": "https://codeload.github.com/MobileSolutionsCompany/delayou-id-sdk/tar.gz/refs/tags/v0.1.0",
+        "redis": "^5.0.0"
+    }
+}

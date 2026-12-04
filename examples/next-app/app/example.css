@@ -1,0 +1,22 @@
+:root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+}
+
+main {
+    box-sizing: border-box;
+    display: grid;
+    gap: 1rem;
+    margin-inline: auto;
+    max-inline-size: 30rem;
+    padding: clamp(1.25rem, 7vw, 4rem) 1.25rem;
+}
+
+h1,
+main > p {
+    margin: 0;
+}

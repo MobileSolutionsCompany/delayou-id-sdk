@@ -1,0 +1,37 @@
+.dy-button,
+.dy-switcher select,
+.dy-user-menu summary {
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    font: inherit;
+    min-block-size: 44px;
+    padding: 0.55rem 0.75rem;
+}
+
+.dy-button {
+    background: CanvasText;
+    color: Canvas;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.dy-switcher select {
+    inline-size: 100%;
+}
+
+.dy-user-menu summary {
+    cursor: pointer;
+}
+
+.dy-switcher {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.dy-user-menu dd {
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+}

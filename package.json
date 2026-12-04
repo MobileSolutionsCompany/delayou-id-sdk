@@ -1,0 +1,62 @@
+{
+  "name": "@delayou/id-sdk",
+  "version": "0.1.0",
+  "description": "Delayou ID sign-in for Node.js, Next.js App Router and React",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MobileSolutionsCompany/delayou-id-sdk.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./node/index.d.mts",
+      "import": "./node/index.mjs"
+    },
+    "./node": {
+      "types": "./node/index.d.mts",
+      "import": "./node/index.mjs"
+    },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "import": "./dist/next/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/styles.css": "./react/styles.css"
+  },
+  "files": [
+    "node",
+    "dist",
+    "react/styles.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "openid-client": "^6.0.0",
+    "redis": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "react": "19.3.1",
+    "typescript": "6.0.3"
+  }
+}

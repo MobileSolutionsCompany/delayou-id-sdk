@@ -1,4 +1,5 @@
 import {createHash} from "node:crypto";
+import {readFile} from "node:fs/promises";
 import {createServer} from "node:http";
 import {createOidcClient, createSessionRegistry, readCookie, sessionCookie} from "@delayou/id-sdk/node";
 import {createClient} from "redis";
@@ -14,6 +15,12 @@ const {
 const callback = new URL(redirectUri);
 const signedOut = new URL(logoutUri);
 const {origin} = callback;
+const frontend = process.argv[2] ?? "html";
+if (!["html", "vue", "svelte"].includes(frontend)) throw Error("Choose html, vue or svelte");
+const bundle = frontend === "html" ? null : await readFile(new URL(`./frontends/${frontend}/dist/app.js`, import.meta.url));
+const homePage = bundle
+    ? '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вход через Delayou ID</title><div id="app"></div><script type="module" src="/app.js"></script></html>'
+    : await readFile(new URL("./index.html", import.meta.url), "utf8");
 if (callback.protocol !== "http:" || callback.hostname !== "127.0.0.1" || !callback.port || signedOut.origin !== origin)
     throw Error("Set both return URLs to the same local application on 127.0.0.1 with an explicit port");
 if (!redisUrl || !/^[a-f0-9]{64}$/i.test(key ?? "")) throw Error("Configure Redis and a 32-byte hex session key");
@@ -52,6 +59,8 @@ createServer(async (req, res) => {
     try {
         const url = new URL(req.url, origin);
         if (req.headers.host !== callback.host || url.origin !== origin) return json(400, {error: "invalid_origin"});
+        if (bundle && req.method === "GET" && url.pathname === "/app.js")
+            return res.writeHead(200, {"content-type": "text/javascript; charset=utf-8"}).end(bundle);
         const id = readCookie(req.headers.cookie, sessionName);
         if (req.method === "GET" && url.pathname === "/auth/login") {
             const {url: authorize, attempt} = await oidc.createLogin();
@@ -84,12 +93,9 @@ createServer(async (req, res) => {
             const subjectText = record.subject.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
             return html("<h1>Личный кабинет</h1><code>" + subjectText + "</code>" + logoutForm);
         }
-        if (req.method === "GET" && url.href === signedOut.href)
+        if (req.method === "GET" && url.href === signedOut.href && signedOut.href !== origin + "/")
             return html("<h1>Вы вышли из приложения</h1>" + navigation);
-        if (req.method === "GET" && url.pathname === "/") {
-            const session = await sessions.get(id);
-            return html("<h1>Приложение Node.js</h1>" + navigation + (session ? logoutForm : ""));
-        }
+        if (req.method === "GET" && url.pathname === "/") return html(homePage);
         return json(404, {error: "not_found"});
     } catch {
         return json(503, {error: "temporarily_unavailable"});

@@ -1,7 +1,7 @@
 {
   "name": "@delayou/id-sdk",
   "version": "0.1.0",
-  "description": "Delayou ID sign-in for Node.js, Next.js App Router and React",
+  "description": "Server-side Delayou ID sign-in for JavaScript apps, with examples for Vue, Svelte, Next.js and plain HTML",
   "license": "MIT",
   "type": "module",
   "repository": {
